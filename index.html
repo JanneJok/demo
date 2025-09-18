@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayFinder - Find Your Perfect Home in Spain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Hero overlay gradient */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+        }
+        
+        /* Text shadow for readability on image */
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        /* Card hover effects */
+        .card-hover:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-rose-500">🏠 StayFinder</span>
+                </div>
+                
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+                    <div class="w-full relative">
+                        <input type="text" 
+                               placeholder="Where are you going?" 
+                               class="w-full px-4 py-2 pr-10 border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <button class="absolute right-1 top-1 bg-rose-500 text-white p-1.5 rounded-full hover:bg-rose-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Menu -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-sm font-medium hover:bg-gray-100 px-3 py-2 rounded-full">
+                        List your property
+                    </button>
+                    <button class="flex items-center space-x-2 border rounded-full py-2 px-3 hover:shadow-md transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <div class="w-8 h-8 bg-gray-500 rounded-full"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Image -->
+    <div class="relative h-[600px] overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&h=1080&fit=crop" 
+                 alt="Spanish villa with pool" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 h-full flex flex-col justify-center items-center text-white px-4">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 text-shadow text-center">
+                Find Your Dream Home in Spain
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-shadow text-center max-w-2xl">
+                Discover beautiful apartments and villas for long-term rental across Spain
+            </p>
+            
+            <!-- Quick Search Filters -->
+            <div class="bg-white rounded-lg shadow-lg p-4 max-w-4xl w-full">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="text-xs font-medium text-gray-700">LOCATION</label>
+                        <input type="text" placeholder="Barcelona, Madrid..." class="w-full mt-1 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-rose-500 text-gray-900">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-gray-700">MOVE-IN DATE</label>
+                        <input type="date" class="w-full mt-1 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-rose-500 text-gray-900">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-gray-700">DURATION</label>
+                        <select class="w-full mt-1 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-rose-500 text-gray-900">
+                            <option>6+ months</option>
+                            <option>1+ year</option>
+                            <option>2+ years</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-gray-700">BUDGET</label>
+                        <select class="w-full mt-1 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-rose-500 text-gray-900">
+                            <option>€500-800/month</option>
+                            <option>€800-1200/month</option>
+                            <option>€1200-2000/month</option>
+                            <option>€2000+/month</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="w-full md:w-auto mt-4 bg-rose-500 text-white px-8 py-3 rounded-lg font-medium hover:bg-rose-600 transition">
+                    🔍 Search Properties
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Grid with rounded transition -->
+    <div class="bg-white rounded-t-[2rem] -mt-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-semibold">Popular Locations</h2>
+                <button class="text-sm text-gray-600 hover:text-gray-900">
+                    View all →
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Property Card 1 - Barcelona -->
+                <div class="bg-white rounded-xl overflow-hidden card-hover cursor-pointer border">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1580041065738-e72023775cdc?w=400&h=300&fit=crop" 
+                             alt="Modern Barcelona apartment" 
+                             class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 bg-white px-2 py-1 rounded-full text-xs font-semibold">
+                            AVAILABLE NOW
+                        </span>
+                        <button class="absolute top-3 right-3 text-white hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-gray-900">Modern Apartment in Eixample</h3>
+                            <div class="flex items-center">
+                                <span class="text-sm">⭐ 4.95</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Barcelona, Eixample</p>
+                        <p class="text-sm text-gray-600">2 bedrooms • 1 bathroom • 75m²</p>
+                        <p class="mt-2">
+                            <span class="font-semibold">€1,200</span>
+                            <span class="text-sm text-gray-600"> / month</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 - Madrid -->
+                <div class="bg-white rounded-xl overflow-hidden card-hover cursor-pointer border">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1515263487990-61b07816b324?w=400&h=300&fit=crop" 
+                             alt="Madrid penthouse" 
+                             class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 bg-gradient-to-r from-red-500 to-pink-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                            POPULAR
+                        </span>
+                        <button class="absolute top-3 right-3 text-white hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-gray-900">Penthouse in Salamanca</h3>
+                            <div class="flex items-center">
+                                <span class="text-sm">⭐ 4.88</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Madrid, Salamanca</p>
+                        <p class="text-sm text-gray-600">3 bedrooms • 2 bathrooms • 120m²</p>
+                        <p class="mt-2">
+                            <span class="font-semibold">€2,500</span>
+                            <span class="text-sm text-gray-600"> / month</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 - Valencia -->
+                <div class="bg-white rounded-xl overflow-hidden card-hover cursor-pointer border">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1559599238-308793637427?w=400&h=300&fit=crop" 
+                             alt="Valencia beachfront" 
+                             class="w-full h-48 object-cover">
+                        <button class="absolute top-3 right-3 text-white hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-gray-900">Beachfront Apartment</h3>
+                            <div class="flex items-center">
+                                <span class="text-sm">⭐ 4.73</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Valencia, Malvarrosa</p>
+                        <p class="text-sm text-gray-600">2 bedrooms • 1 bathroom • 80m²</p>
+                        <p class="mt-2">
+                            <span class="font-semibold">€950</span>
+                            <span class="text-sm text-gray-600"> / month</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Property Card 4 - Seville -->
+                <div class="bg-white rounded-xl overflow-hidden card-hover cursor-pointer border">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&h=300&fit=crop" 
+                             alt="Traditional Seville home" 
+                             class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+                            NEW
+                        </span>
+                        <button class="absolute top-3 right-3 text-white hover:scale-110 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-gray-900">Traditional House with Patio</h3>
+                            <div class="flex items-center">
+                                <span class="text-sm">⭐ 5.0</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Seville, Santa Cruz</p>
+                        <p class="text-sm text-gray-600">3 bedrooms • 2 bathrooms • 150m²</p>
+                        <p class="mt-2">
+                            <span class="font-semibold">€1,500</span>
+                            <span class="text-sm text-gray-600"> / month</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button class="px-6 py-3 border border-gray-900 text-gray-900 rounded-lg font-medium hover:bg-gray-900 hover:text-white transition">
+                    Show More Properties
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section with rounded transition -->
+    <div class="bg-gradient-to-b from-white to-gray-50 rounded-t-[3rem] -mt-8 relative z-10 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-semibold mb-8 text-center">Why Choose StayFinder?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-rose-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">✅</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Verified Landlords</h3>
+                    <p class="text-sm text-gray-600">All property owners are verified to ensure safe and secure rentals</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📋</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Legal Contracts</h3>
+                    <p class="text-sm text-gray-600">Professional rental agreements compliant with Spanish law</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🏡</span>
+                    </div>
+                    <h3 class="font-semibold mb-2">Long-term Rentals</h3>
+                    <p class="text-sm text-gray-600">Focus on stable, long-term housing solutions in Spain</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with rounded transition -->
+    <footer class="bg-gray-900 text-white rounded-t-[3rem] -mt-8 relative z-10 pt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-100">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition">Safety</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-100">Community</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Success Stories</a></li>
+                        <li><a href="#" class="hover:text-white transition">Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-100">For Landlords</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">List Your Property</a></li>
+                        <li><a href="#" class="hover:text-white transition">Resources</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-100">StayFinder</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-400">© 2024 StayFinder. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Search Button (Fixed Bottom) -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 p-4 bg-white border-t">
+        <button class="w-full bg-rose-500 text-white py-3 rounded-full font-medium flex items-center justify-center space-x-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <span>Search Properties</span>
+        </button>
+    </div>
+</body>
+</html>
